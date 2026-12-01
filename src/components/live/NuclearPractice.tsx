@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Rich } from '../Rich';
+import NuclearWorkedExample from './NuclearWorkedExample';
 import SrTask from './SrTask';
 import type { PracticeType } from '../../labs/nuclear/practice/types';
 
@@ -14,21 +14,17 @@ function readSolved(): string[] {
   }
 }
 
-function PracticeCard({ item, done, onSolved }: { item: PracticeType; done: boolean; onSolved: () => void }) {
+function PracticeCard({ item, done, selected, onSolved }: { item: PracticeType; done: boolean; selected: boolean; onSolved: () => void }) {
   return (
-    <details className="sg-practice-card">
+    <details className="sg-practice-card" id={'type-' + item.id} open={selected || undefined}>
       <summary>
         <span className="sg-practice-refs">{item.refs.join(', ')}</span>
         <span>{item.title}</span>
         {done && <span className="sg-practice-done">✓ решена</span>}
       </summary>
       <div className="sg-practice-content">
-        <p><strong>Как узнать тип.</strong> <Rich>{item.recognize}</Rich></p>
         <h3>Разобранный пример</h3>
-        <p><Rich>{item.example}</Rich></p>
-        <ol>
-          {item.steps.map((step, index) => <li key={index}><Rich>{step}</Rich></li>)}
-        </ol>
+        <NuclearWorkedExample item={item} title="От условия к ответу" />
         <details className="sg-practice-attempt">
           <summary>Решить аналог самостоятельно</summary>
           <SrTask
@@ -47,7 +43,14 @@ function PracticeCard({ item, done, onSolved }: { item: PracticeType; done: bool
 
 export default function NuclearPractice({ items }: { items: PracticeType[] }) {
   const [solved, setSolved] = useState<string[]>([]);
-  useEffect(() => { setSolved(readSolved()); }, []);
+  const [selected, setSelected] = useState('');
+  useEffect(() => {
+    setSolved(readSolved());
+    const fromHash = () => setSelected(location.hash.slice(1));
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+  }, []);
 
   const onSolved = (id: string) => {
     const next = [...new Set([...readSolved(), ...solved, id])];
@@ -62,7 +65,7 @@ export default function NuclearPractice({ items }: { items: PracticeType[] }) {
     <section className="sg-practice-list" data-inline-formulas aria-label="Типы задач">
       <p className="sg-practice-progress" role="status">Самостоятельно решено {count} из {items.length}</p>
       {items.map((item) => (
-        <PracticeCard key={item.id} item={item} done={solved.includes(item.id)} onSolved={() => onSolved(item.id)} />
+        <PracticeCard key={item.id} item={item} done={solved.includes(item.id)} selected={selected === 'type-' + item.id} onSolved={() => onSolved(item.id)} />
       ))}
     </section>
   );

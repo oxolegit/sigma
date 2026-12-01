@@ -20,7 +20,8 @@ test('главы 5 и 6: формула в строке тренировки и 
   await allHydrated(page);
   const card = page.locator('.sg-practice-card').filter({ hasText: 'Свободный пробег и длина полуослабления' });
   await card.locator(':scope > summary').click();
-  const inline = card.locator('.katex[data-formula]').filter({ has: page.locator('annotation', { hasText: /^\s*\\ell=1\/\\mu=/ }) });
+  await card.getByRole('button', { name: 'Показать все' }).click();
+  const inline = card.locator('[data-formula]').filter({ has: page.locator('annotation', { hasText: /^\s*\\ell=1\/\\mu=/ }) });
   await inline.focus();
   await inline.press('Enter');
   const popup = page.getByRole('dialog', { name: 'О формуле' });

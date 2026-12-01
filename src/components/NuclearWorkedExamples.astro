@@ -1,0 +1,25 @@
+---
+import NuclearWorkedExample from './live/NuclearWorkedExample';
+import { practiceChapters } from '../labs/nuclear/practice';
+
+interface Props {
+  chapter: number;
+  numbers: number[];
+}
+const { chapter, numbers } = Astro.props;
+const wanted = new Set(numbers.map((n) => chapter + '.' + n));
+const items = practiceChapters.find((section) => section.n === chapter)?.items
+  .filter((item) => item.refs.some((ref) => wanted.has(ref))) ?? [];
+---
+{items.map((item) => (
+  <div class="sg-nuclear-worked">
+    <NuclearWorkedExample client:visible item={item} title={item.refs.join(', ') + ' · ' + item.title} />
+    <a class="sg-nuclear-worked-next" href={'/nuclear/practice/' + chapter + '/#type-' + item.id}>Решить аналог</a>
+  </div>
+))}
+
+<style>
+  .sg-nuclear-worked { min-width: 0; margin-bottom: var(--space-6); }
+  .sg-nuclear-worked :global(.rz-steps) { margin: 0 0 var(--space-2); }
+  .sg-nuclear-worked-next { display: inline-block; font: 600 14px/22px var(--font-sans); color: var(--accent-text); }
+</style>

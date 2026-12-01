@@ -30,3 +30,6 @@
 .sg-practice-attempt { margin-top: var(--space-2); }
 .sg-practice-attempt > summary { color: var(--accent-text); }
 .sg-practice-attempt .sg-sr-task { border: 0; }
+
+.sg-practice-card { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
+.sg-practice-content > .rz-steps { min-width: 0; margin: 0; }
