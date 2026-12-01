@@ -18,6 +18,7 @@ export function renderInfoTex(tex: string): string {
 
 /** Выносные формулы, которые открывают попап: в тексте, выводах и шпаргалке; не в лабораториях и не в самом попапе. */
 const SELECTOR = '.katex-display';
+const INLINE_SCOPE = '[data-inline-formulas]';
 const skip = (el: Element) => !!el.closest('.rz-lab, .sg-formula-pop, .sg-search, .sg-bigf');
 const texOf = (el: Element) => el.querySelector('annotation[encoding="application/x-tex"]')?.textContent ?? '';
 const inline = (tex: string) => `$${tex}$`;
@@ -32,15 +33,13 @@ function sectionOf(el: Element | null): string {
   return '';
 }
 
-/** Помечает формулы как кнопки — с фокусом с клавиатуры и подписью для скринридера. */
-function mark(root: ParentNode) {
-  root.querySelectorAll(SELECTOR).forEach((el) => {
-    if (skip(el) || el.hasAttribute('data-formula')) return;
-    el.setAttribute('data-formula', '');
-    el.setAttribute('tabindex', '0');
-    el.setAttribute('role', 'button');
-    el.setAttribute('aria-label', 'Формула — подробнее');
-  });
+/** Помечает формулу как кнопку, чтобы ей можно было пользоваться и с клавиатуры. */
+function mark(el: Element) {
+  if (el.hasAttribute('data-formula')) return;
+  el.setAttribute('data-formula', '');
+  el.setAttribute('tabindex', '0');
+  el.setAttribute('role', 'button');
+  el.setAttribute('aria-label', 'Формула — подробнее');
 }
 
 /** Остров на каждой странице: клик по выносной формуле или событие sigma:formula открывают попап «всё о формуле». */
@@ -52,8 +51,33 @@ export default function FormulaPopup() {
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    mark(document);
-    const mo = new MutationObserver(() => mark(document));
+    let inlineIndex: FormulaIndex | null = null;
+    let active = true;
+    const seen = new WeakMap<Element, string>();
+    const scan = () => {
+      document.querySelectorAll(SELECTOR).forEach((el) => { if (!skip(el)) mark(el); });
+      if (!inlineIndex) return;
+      document.querySelectorAll(INLINE_SCOPE + ' .katex').forEach((el) => {
+        if (skip(el) || el.closest(SELECTOR + ', button, a, summary, label')) return;
+        const value = texOf(el);
+        if (!value || seen.get(el) === value) return;
+        seen.set(el, value);
+        if (findInfo(inlineIndex!, value)) {
+          mark(el);
+        } else if (el.hasAttribute('data-formula')) {
+          for (const attr of ['data-formula', 'tabindex', 'role', 'aria-label']) el.removeAttribute(attr);
+        }
+      });
+    };
+    scan();
+    if (document.querySelector(INLINE_SCOPE)) {
+      void load().then((data) => {
+        if (!active) return;
+        inlineIndex = data;
+        scan();
+      });
+    }
+    const mo = new MutationObserver(scan);
     mo.observe(document.body, { childList: true, subtree: true });
     const open = (t: string, from: HTMLElement | null) => {
       if (!t) return;
@@ -63,7 +87,7 @@ export default function FormulaPopup() {
       void load().then(setIndex);
     };
     const onClick = (e: MouseEvent) => {
-      const el = (e.target as Element | null)?.closest?.(SELECTOR);
+      const el = (e.target as Element | null)?.closest?.(SELECTOR + ', [data-formula]');
       if (!el || skip(el)) return;
       // Выделение текста мышью — не клик по формуле.
       if (String(getSelection() ?? '').length > 0) return;
@@ -78,6 +102,7 @@ export default function FormulaPopup() {
     document.addEventListener('keydown', onKey);
     addEventListener('sigma:formula', onEvent);
     return () => {
+      active = false;
       mo.disconnect();
       document.removeEventListener('click', onClick);
       document.removeEventListener('keydown', onKey);
@@ -157,17 +182,17 @@ function FormulaCardFull({ tex, ctx, index, onClose }: { tex: string; ctx: strin
         onMouseLeave={() => setSym(null)}
         dangerouslySetInnerHTML={{ __html: html }}
       />
-      {info?.symbols.length ? (
+      {info?.symbols.length && info.display?.includes('\\htmlData') ? (
         <p className="sg-fp-hint" aria-live="polite">
           {current
-            ? <><Rich>{inline(current.tex)}</Rich> — {current.text}{current.unit ? `, ${current.unit}` : ''}</>
+            ? <><Rich>{inline(current.tex)}</Rich> — <Rich>{current.text}</Rich>{current.unit ? `, ${current.unit}` : ''}</>
             : 'Наведите на символ в формуле или на строку ниже — подсветится его смысл.'}
         </p>
       ) : null}
 
       {info ? (
         <>
-          <p className="sg-fp-meaning">{info.meaning}</p>
+          <p className="sg-fp-meaning"><Rich>{info.meaning}</Rich></p>
           {info.symbols.length > 0 && (
             <section>
               <h3>Что есть что</h3>
@@ -176,7 +201,7 @@ function FormulaCardFull({ tex, ctx, index, onClose }: { tex: string; ctx: strin
                   {info.symbols.map((s) => (
                     <tr key={s.s} className={s.s === sym ? 'is-on' : undefined} onMouseEnter={() => setSym(s.s)} onMouseLeave={() => setSym(null)} onFocus={() => setSym(s.s)} tabIndex={0}>
                       <th scope="row"><Rich>{inline(s.tex)}</Rich></th>
-                      <td>{s.text}</td>
+                      <td><Rich>{s.text}</Rich></td>
                       <td className="sg-fp-unit">{s.unit ?? ''}</td>
                     </tr>
                   ))}
@@ -185,6 +210,7 @@ function FormulaCardFull({ tex, ctx, index, onClose }: { tex: string; ctx: strin
             </section>
           )}
           {info.when && <section><h3>Когда применять</h3><p><Rich>{info.when}</Rich></p></section>}
+          {info.source && <section><h3>Где взять формулу и данные</h3><p><Rich>{info.source}</Rich></p></section>}
           {info.derivation.length > 0 && <section><h3>Откуда берётся</h3><Steps steps={info.derivation} /></section>}
           {info.example && <section><h3>Пример</h3><p className="sg-fp-example"><Rich>{info.example}</Rich></p></section>}
         </>

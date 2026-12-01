@@ -52,7 +52,7 @@ const prep = data.preps.find((p) => p.n === work.n);
         </div>
       )}
 
-      <div class="sg-exam-body">
+      <div class="sg-exam-body" data-inline-formulas={e.data.practiceHref ? true : undefined}>
         <Content />
       </div>
 

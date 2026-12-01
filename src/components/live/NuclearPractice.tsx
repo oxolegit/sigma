@@ -59,7 +59,7 @@ export default function NuclearPractice({ items }: { items: PracticeType[] }) {
   const count = items.filter((item) => solved.includes(item.id)).length;
 
   return (
-    <section className="sg-practice-list" aria-label="Типы задач">
+    <section className="sg-practice-list" data-inline-formulas aria-label="Типы задач">
       <p className="sg-practice-progress" role="status">Самостоятельно решено {count} из {items.length}</p>
       {items.map((item) => (
         <PracticeCard key={item.id} item={item} done={solved.includes(item.id)} onSolved={() => onSolved(item.id)} />

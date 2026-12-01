@@ -23,6 +23,7 @@ export interface FormulaInfo {
   symbols: { s: string; tex: string; text: string; unit?: string }[];
   when?: string;
   derivation: { note?: string; tex?: string }[];
+  source?: string;
   example?: string;
 }
 
@@ -40,5 +41,16 @@ export interface FormulaIndex {
 /** Подробная запись, если формула её содержит: строки match ищутся внутри нормализованного TeX. */
 export function findInfo(index: FormulaIndex, tex: string): FormulaInfo | undefined {
   const n = normTex(tex);
-  return index.items.find((it) => it.match.some((m) => n.includes(normTex(m))));
+  let best: FormulaInfo | undefined;
+  let length = 0;
+  for (const item of index.items) {
+    for (const candidate of item.match) {
+      const match = normTex(candidate);
+      if (match.length > length && n.includes(match)) {
+        best = item;
+        length = match.length;
+      }
+    }
+  }
+  return best;
 }

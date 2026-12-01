@@ -104,6 +104,7 @@ const formulas = defineCollection({
       /** Когда применять и где перестаёт работать. */
       when: z.string().optional(),
       derivation: z.array(z.object({ note: z.string().optional(), tex: z.string().optional() })).default([]),
+      source: z.string().optional(),
       example: z.string().optional(),
     })),
   }),

@@ -57,7 +57,7 @@ const meta = [
         {entry.data.lead && <p class="sg-lead">{entry.data.lead}</p>}
         {entry.data.ask.length > 0 && <AskBlock items={entry.data.ask} />}
 
-        <div class="sg-lesson-body">
+        <div class="sg-lesson-body" data-inline-formulas={data.id === 'nuclear' && lesson.n >= 8 && lesson.n <= 14 ? true : undefined}>
           <slot />
         </div>
 
