@@ -1,3 +1,4 @@
+import { KR2_SLOTS } from './kr2';
 /**
  * Варианты контрольной по ядерной физике — по структуре, которую дали на семинаре 7:
  * 1) λ, T, E, pc, γ — одно через другое (ħc ≈ 200 МэВ·фм помнить);
@@ -398,6 +399,7 @@ const anyGens: Gen[] = [
 export const GIVEN = { M_H, M_N, M_HE4, AMU, E2, R0, ME };
 
 export const WORKS: Works = {
+  2: KR2_SLOTS,
   1: [
     { topic: 'Кинематика: λ, T, E, pc, γ', gens: kinGens },
     { topic: 'Свойства ядер', gens: propGens },
