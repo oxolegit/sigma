@@ -28,6 +28,7 @@ interface Props {
   hint?: string;
   /** Короткий разбор — показывается вместе с ответом. */
   solution?: string;
+  onSolved?: () => void;
 }
 
 const MESSAGE: Record<AnswerVerdict, string> = {
@@ -41,7 +42,7 @@ const MESSAGE: Record<AnswerVerdict, string> = {
  * Задача самостоятельной: решаете на бумаге, вводите числа — проверка с допуском на округление.
  * В общий счёт идёт задача, решённая до того, как открыт ответ.
  */
-export default function SrTask({ n, title, q, answers, answer, hint, solution }: Props) {
+export default function SrTask({ n, title, q, answers, answer, hint, solution, onSolved }: Props) {
   const id = useId();
   const [inputs, setInputs] = useState(() => answers.map(() => ''));
   const [verdicts, setVerdicts] = useState<(AnswerVerdict | null)[]>(() => answers.map(() => null));
@@ -54,12 +55,13 @@ export default function SrTask({ n, title, q, answers, answer, hint, solution }:
     if (state !== 'open') return;
     const all = v.every((x) => x === 'ok');
     if (all) setState('solved');
-    recordAnswer(n, all);
+    if (!onSolved) recordAnswer(n, all);
+    else if (all) onSolved();
   };
   const reveal = () => {
     if (shown === 'none' && hint) { setShown('hint'); return; }
     setShown('answer');
-    if (state === 'open') { setState('revealed'); recordAnswer(n, false); }
+    if (state === 'open') { setState('revealed'); if (!onSolved) recordAnswer(n, false); }
   };
 
   return (

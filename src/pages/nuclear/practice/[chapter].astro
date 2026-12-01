@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import { Button } from '../../../components';
+import NuclearPractice from '../../../components/live/NuclearPractice';
+import { practiceChapters } from '../../../labs/nuclear/practice';
+import '../../../styles/exam.css';
+import '../../../styles/nuclear-practice.css';
+
+export function getStaticPaths() {
+  return practiceChapters.map((chapter) => ({ params: { chapter: String(chapter.n) }, props: { chapter } }));
+}
+
+const { chapter } = Astro.props;
+const next = practiceChapters.find((item) => item.n === chapter.n + 1);
+---
+<Base title={chapter.title + ' · Тренировка к К/Р № 2 — Sigma'}>
+  <div class="sg-page">
+    <SiteHeader course={{ title: 'Ядерная физика', href: '/nuclear/' }} />
+    <article class="sg-exam sg-practice">
+      <header class="sg-exam-head">
+        <div class="sg-eyebrow sg-eyebrow-accent">Тренировка к К/Р № 2 · глава {chapter.n}</div>
+        <h1>{chapter.title}</h1>
+        <p class="sg-lead">Открой тип по названию или номеру в сборнике. После разбора реши аналог и проверь числовой ответ.</p>
+      </header>
+      <nav class="sg-row" aria-label="Главы тренировки">
+        <Button href="/nuclear/practice/">Все темы</Button>
+        {practiceChapters.filter((item) => item.n !== chapter.n).map((item) => (
+          <Button href={'/nuclear/practice/' + item.n + '/'}>Глава {item.n}</Button>
+        ))}
+      </nav>
+      <NuclearPractice client:load items={chapter.items} />
+      <div class="sg-row">
+        {next && <Button variant="primary" href={'/nuclear/practice/' + next.n + '/'}>Продолжить к главе {next.n}</Button>}
+        <Button href="/nuclear/sr/2/">К пробной контрольной</Button>
+      </div>
+    </article>
+  </div>
+</Base>

@@ -42,6 +42,7 @@ const prep = data.preps.find((p) => p.n === work.n);
             {covered.map((l, i) => <>{i > 0 && ', '}{l.href ? <a href={l.href}>урок {l.n} «{l.title}»</a> : `урок ${l.n} «${l.title}»`}</>)}.
           </p>
         )}
+        {e.data.practiceHref && <div class="sg-row"><Button variant="primary" href={e.data.practiceHref}>Тренировка по типам задач</Button></div>}
         {prep && <p class="sg-sr-lessons"><a href={prep.href}>Подготовка к этой работе</a>: план по дням и формулы, которые нужно знать наизусть.</p>}
       </div>
 

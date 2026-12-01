@@ -1,0 +1,35 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import { Button } from '../../../components';
+import { practiceChapters } from '../../../labs/nuclear/practice';
+import '../../../styles/exam.css';
+import '../../../styles/nuclear-practice.css';
+
+const total = practiceChapters.reduce((sum, chapter) => sum + chapter.items.length, 0);
+---
+<Base title="Тренировка по типам задач · К/Р № 2 — Sigma">
+  <div class="sg-page">
+    <SiteHeader course={{ title: 'Ядерная физика', href: '/nuclear/' }} />
+    <article class="sg-exam sg-practice">
+      <header class="sg-exam-head">
+        <div class="sg-eyebrow sg-eyebrow-accent">К/Р № 2 · главы 4–6</div>
+        <h1>Тренировка по типам задач</h1>
+        <p class="sg-lead">Сначала разберись, по каким словам условия выбрать формулу. Проследи подстановку, затем открой аналог и реши его на бумаге. Прогресс сохраняется в этом браузере.</p>
+      </header>
+      <nav class="sg-practice-chapters" aria-label="Главы сборника">
+        {practiceChapters.map((chapter) => (
+          <a href={'/nuclear/practice/' + chapter.n + '/'}>
+            <span class="sg-practice-refs">Глава {chapter.n}</span>
+            <strong>{chapter.title}</strong>
+            <span>{chapter.items.length} из {total} типов</span>
+          </a>
+        ))}
+      </nav>
+      <div class="sg-row">
+        <Button href="/nuclear/prep/2/">Карточки формул</Button>
+        <Button href="/nuclear/sr/2/">Пробная контрольная</Button>
+      </div>
+    </article>
+  </div>
+</Base>

@@ -42,6 +42,7 @@ const stats = [
           {stats.map(([n, word]) => <div><dt>{word}</dt><dd>{n}</dd></div>)}
         </dl>
         <div class="sg-row sg-no-print">
+          {prep.work?.entry.data.practiceHref && <Button variant="primary" href={prep.work.entry.data.practiceHref}>Тренировка по типам задач</Button>}
           {prep.work && <Button variant="primary" href={prep.work.href}>Решать самостоятельную</Button>}
           <Button href={sheetHref(data.id)}>Шпаргалка курса</Button>
           <Button href={courseHref(data.id)}>К урокам курса</Button>

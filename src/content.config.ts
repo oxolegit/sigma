@@ -81,6 +81,7 @@ const exams = defineCollection({
     n: z.number().int().positive().optional(),
     /** Уроки курса, которые покрывает самостоятельная. */
     lessons: z.array(z.number().int().positive()).default([]),
+    practiceHref: z.string().startsWith('/').optional(),
   }),
 });
 
