@@ -5,12 +5,12 @@ import { makeVariant } from '../../src/labs/variants';
 const lab = async (page: Page, n: string) => hydrated(page.locator('.rz-lab').filter({ hasText: `Лаборатория ${n} ` }));
 
 test('ядерная физика: все уроки и контрольная без прокрутки вбок, битого TeX и ошибок', async ({ page }) => {
-  // Двенадцать страниц с десятками островов — дольше стандартных 30 с.
+  // Все страницы курса с десятками островов — дольше стандартных 30 с.
   test.setTimeout(120_000);
   await page.goto('/nuclear/');
   const hrefs = await page.locator('a.sg-outline-row').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
-  // 10 уроков, самостоятельная и подготовка к ней.
-  expect(hrefs).toHaveLength(12);
+  // 14 уроков, две самостоятельные и две страницы подготовки.
+  expect(hrefs).toHaveLength(18);
   for (const href of hrefs) {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(String(e)));
@@ -26,14 +26,20 @@ test('ядерная физика: все уроки и контрольная �
   }
 });
 
-test('страница курса: 10 уроков в четырёх модулях и контрольная', async ({ page }) => {
+test('страница курса: 14 уроков в шести модулях, две работы и подготовка к ним', async ({ page }) => {
   await page.goto('/nuclear/');
   await allHydrated(page);
-  await expect(page.locator('.sg-outline-chapter')).toHaveCount(4);
-  await expect(page.locator('.sg-outline .sg-outline-row')).toHaveCount(10);
-  await expect(page.locator('.sg-works:not(.sg-preps) a.sg-outline-row')).toHaveCount(1);
-  await expect(page.locator('.sg-preps a.sg-outline-row')).toHaveAttribute('href', '/nuclear/prep/1/');
-  await expect(page.getByRole('link', { name: 'Самостоятельная 1' })).toHaveAttribute('href', '/nuclear/sr/1/');
+  await expect(page.locator('.sg-outline-chapter')).toHaveCount(6);
+  await expect(page.locator('.sg-outline .sg-outline-row')).toHaveCount(14);
+  const works = page.locator('.sg-works:not(.sg-preps) a.sg-outline-row');
+  const preparations = page.locator('.sg-preps a.sg-outline-row');
+  await expect(works).toHaveCount(2);
+  await expect(preparations).toHaveCount(2);
+  for (const n of [1, 2]) {
+    await expect(works.nth(n - 1)).toHaveAttribute('href', '/nuclear/sr/' + n + '/');
+    await expect(preparations.nth(n - 1)).toHaveAttribute('href', '/nuclear/prep/' + n + '/');
+    await expect(page.getByRole('link', { name: 'Самостоятельная ' + n, exact: true })).toHaveAttribute('href', '/nuclear/sr/' + n + '/');
+  }
 });
 
 test.describe('контрольная: вариант', () => {
