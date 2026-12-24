@@ -18,7 +18,7 @@ export default function TrigaLab() {
     ]}
     controls={<>
       <Slider label="Нагрев топлива" value={temp} min={0} max={200} step={5} unit="К" onChange={setTemp} />
-      <Slider label="Модуль коэффициента" value={strength} min={0} max={12} unit="pcm/К" onChange={setStrength} />
+      <Slider label="Модуль коэффициента" value={strength} min={0} max={12} step={1} unit="pcm/К" onChange={setStrength} />
     </>}
     status={{tone:strength ? 'ok' : 'warn',text:result}}
     caption="Учебное линейное приближение при неизменных прочих параметрах. Коэффициенты условные. Для расчёта мощности во времени нужны уравнения кинетики и теплоотвода.">

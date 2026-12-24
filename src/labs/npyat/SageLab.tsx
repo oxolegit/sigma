@@ -19,8 +19,8 @@ export default function SageLab() {
     ]}
     controls={<>
       <Segmented label="Источник" value={isotope} onChange={v => setIsotope(v as keyof typeof sources)} options={[{value:'Cr',label:'⁵¹Cr'},{value:'Ar',label:'³⁷Ar'}]} />
-      <Slider label="До начала опыта" value={delay} min={0} max={60} unit="сут" onChange={setDelay} />
-      <Slider label="Экспозиция" value={days} min={1} max={90} unit="сут" onChange={setDays} />
+      <Slider label="До начала опыта" value={delay} min={0} max={60} step={1} unit="сут" onChange={setDelay} />
+      <Slider label="Экспозиция" value={days} min={1} max={90} step={1} unit="сут" onChange={setDays} />
     </>}
     status={{tone:'ok',text:result}}
     caption="Математическое ожидание для одного непрерывного облучения. Начальные скорости взяты из измерений SAGE. В реальном опыте германий извлекали несколько раз.">

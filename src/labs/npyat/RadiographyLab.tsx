@@ -51,7 +51,7 @@ export default function RadiographyLab() {
     ]}
     controls={<>
       <Segmented label="Энергия, МэВ" value={energy} onChange={v => setEnergy(v as keyof typeof iron)} options={[{value:'0.5',label:'0,5'},{value:'1',label:'1'},{value:'2',label:'2'}]} />
-      <Slider label="Толщина" value={thickness} min={10} max={90} unit="мм" onChange={setThickness} />
+      <Slider label="Толщина" value={thickness} min={10} max={90} step={1} unit="мм" onChange={setThickness} />
       <Slider label="Диаметр поры" value={diameter} min={0} max={6} step={0.5} unit="мм" onChange={setDiameter} />
     </>}
     status={{tone: 'ok', text: diameter === 0 ? 'Пора исчезла. У всех лучей один и тот же путь в железе.' : 'В центре поры детектор получает на ' + contrast + ' % больше фотонов. При той же энергии и диаметре измените толщину и сравните фон.'}}

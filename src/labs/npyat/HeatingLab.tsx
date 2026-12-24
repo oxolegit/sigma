@@ -19,9 +19,9 @@ export default function HeatingLab() {
       {label:'Отпуск тепла',value:(heat/MW_PER_GCAL_H).toFixed(2),unit:'Гкал/ч'},
     ]}
     controls={<>
-      <Slider label="Расход" value={flow} min={0} max={1200} step={10} unit="кг/с" onChange={setFlow} />
-      <Slider label="Подача" value={supply} min={80} max={120} unit="°C" onChange={setSupply} />
-      <Slider label="Обратная вода" value={back} min={40} max={80} unit="°C" onChange={setBack} />
+      <Slider label="Расход" value={flow} min={0} max={1200} step={1} unit="кг/с" onChange={setFlow} />
+      <Slider label="Подача" value={supply} min={80} max={120} step={1} unit="°C" onChange={setSupply} />
+      <Slider label="Обратная вода" value={back} min={40} max={80} step={1} unit="°C" onChange={setBack} />
     </>}
     status={{tone:supply === back ? 'warn':'ok',text:result}}
     caption="Горизонталь соответствует одному из режимов ПАТЭС. Параметры воды учебные. Модель не учитывает потери в сети и ограничения оборудования.">
