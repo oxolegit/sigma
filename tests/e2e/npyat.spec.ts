@@ -5,6 +5,10 @@ import { allHydrated, hydrated } from './hydration';
 const PAGES = [
   { href: '/npyat/09-neutron/', anchors: ['lab-chadwick', 'lab-gamma', 'lab-collision'] },
   { href: '/npyat/19-cp1/', anchors: ['lab-cp1', 'lab-pu-chain', 'lab-pile-3d'] },
+  { href: '/npyat/31-radiography/', anchors: ['lab-pore'] },
+  { href: '/npyat/32-sage/', anchors: ['lab-sage'] },
+  { href: '/npyat/33-triga/', anchors: ['lab-feedback'] },
+  { href: '/npyat/34-heating/', anchors: ['lab-heat'] },
 ] as const;
 
 for (const { href, anchors } of PAGES) {
@@ -33,12 +37,12 @@ for (const { href, anchors } of PAGES) {
   }
 }
 
-test('курс: 30 вопросов зачёта, уроки 9 и 19 открыты', async ({ page }) => {
+test('курс: оглавление и все опубликованные уроки', async ({ page }) => {
   await page.goto('/npyat/');
   await allHydrated(page);
-  await expect(page.locator('.sg-outline .sg-outline-row')).toHaveCount(30);
+  await expect(page.locator('.sg-outline .sg-outline-row')).toHaveCount(34);
   const links = await page.locator('a.sg-outline-row').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-  expect(links).toEqual(['/npyat/09-neutron/', '/npyat/19-cp1/']);
+  expect(links).toEqual(PAGES.map(p => p.href));
 });
 
 test('каталог и шпаргалка: курс есть, формулы уроков в шпаргалке', async ({ page }) => {
@@ -109,3 +113,15 @@ test.describe('лаборатории', () => {
     await expect(t.locator('.rz-quiz-explain.is-correct')).toBeVisible();
   });
 });
+
+for (const { href, anchors } of PAGES.slice(2)) {
+  test(href + ' изменение параметра пересчитывает модель', async ({ page }) => {
+    await page.goto(href);
+    const lab = await hydrated(page.locator('#' + anchors[0]));
+    const values = lab.locator('.rz-lab-readout');
+    const before = await values.innerText();
+    await lab.getByRole('slider').first().press('ArrowRight');
+    await expect.poll(() => values.innerText()).not.toBe(before);
+    await expect(values).not.toContainText('NaN');
+  });
+}

@@ -1,6 +1,6 @@
 title: Неэнергетическое применение ядерных технологий
 source: По вопросам к зачёту · МИФИ
-description: 'История ядерной физики от радиоактивности до первых реакторов и то, как ядерные технологии работают вне энергетики — в медицине, промышленности и науке. Оглавление — 30 вопросов зачёта; к каждому написанному — опыты в лабораториях, которые можно повторить своими руками.'
+description: 'История ядерной физики от радиоактивности до первых реакторов и то, как ядерные технологии работают вне энергетики — в медицине, промышленности и науке. В четвёртом разделе собраны вопросы контроля 16-й недели и зачёта с интерактивными расчётами.'
 subject: Физика реакторов
 semester: 1 семестр
 chapterLabel: Раздел
@@ -14,6 +14,45 @@ literature:
   - id: fermi-cp1
     cite: 'Fermi E. Experimental production of a divergent chain reaction // American Journal of Physics. — 1952. — Vol. 20, № 9. — P. 536–558.'
     note: 'Отчёт Ферми о кладке CP-1: решётка, измерения при сборке, пуск 2 декабря 1942 г. Рассекречен после войны.'
+  - id: ndt
+    cite: 'IAEA. Design, Development and Optimization of a Low Cost System for Digital Industrial Radiology. Radiation Technology Reports No. 2.'
+    url: 'https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1561_web.pdf'
+  - id: nist
+    cite: 'NIST. X-Ray Mass Attenuation Coefficients. Table 3. Iron, Z = 26.'
+    url: 'https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z26.html'
+  - id: ssg
+    cite: 'IAEA. Radiation Safety in Industrial Radiography. Specific Safety Guide No. SSG-11. Vienna, 2011.'
+    url: 'https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1466_web.pdf'
+  - id: sage-cr
+    cite: 'Abdurashitov J. N. et al. Measurement of the response of a gallium metal solar neutrino experiment to neutrinos from a ⁵¹Cr source. Physical Review C. 1999. Vol. 59. P. 2246–2263.'
+    url: 'https://arxiv.org/abs/hep-ph/9803418'
+  - id: sage-ar
+    cite: 'Abdurashitov J. N. et al. Measurement of the response of a Ga solar neutrino experiment to neutrinos from an ³⁷Ar source. Physical Review C. 2006. Vol. 73. 045805.'
+    url: 'https://arxiv.org/abs/nucl-ex/0512041'
+  - id: best
+    cite: 'Barinov V. V. et al. Results from the Baksan Experiment on Sterile Transitions (BEST). Physical Review Letters. 2022. Vol. 128. 232501.'
+    url: 'https://arxiv.org/abs/2109.11482'
+  - id: triga
+    cite: 'Fouquet D. M., Razvi J., Whittemore W. L. TRIGA research reactors. A pathway to the peaceful applications of nuclear energy. Nuclear News. November 2003.'
+    url: 'https://www.ans.org/pubs/magazines/nn/docs/2003-11-3.pdf'
+  - id: teller
+    cite: 'Lawrence Livermore National Laboratory. Edward Teller, 1958–1960.'
+    url: 'https://www.llnl.gov/edward-teller-1958-1960'
+  - id: hydride
+    cite: 'TRIGA Reactor Characteristics. Учебный модуль. Разд. 1.6–1.9. University of Texas at Austin.'
+    url: 'https://dmsri-web.tacc.utexas.edu/static/document/TRIGA%20overview.pdf'
+  - id: ast
+    cite: 'Gureeva L. V., Kurachenkov A. V. Creation of nuclear heating plants in Russia. Present status and prospects for the future. IAEA-TECDOC-1056. Vienna, 1998.'
+    url: 'https://www-pub.iaea.org/MTCD/Publications/PDF/te_1056_prn.pdf'
+  - id: ast-design
+    cite: 'Петросьянц А. М. Системы атомного теплоснабжения в странах СЭВ. Бюллетень МАГАТЭ. Т. 26, № 4. С. 28 и далее.'
+    url: 'https://www.iaea.org/sites/default/files/26404792228_ru.pdf'
+  - id: pates
+    cite: 'Выставкин И. А. ПАТЭС. Опыт сооружения и эксплуатации. Перспективы развития АСММ на базе плавучих энергоблоков. Росэнергоатом. Обнинск, 2022.'
+    url: 'https://nsrus.ru/files/ks131022/Vystavkin.pdf'
+  - id: klt
+    cite: 'IAEA. Small Modular Reactors Catalogue 2024. KLT-40S (JSC Afrikantov OKBM, Russian Federation).'
+    url: 'https://aris.iaea.org/Publications/SMR_catalogue_2024.pdf'
 chapters:
   - n: 1
     title: От радиоактивности к нейтрону
@@ -54,3 +93,10 @@ chapters:
       - { n: 28, title: 'Радиоуглеродное датирование и изотопные методы' }
       - { n: 29, title: 'Радиоизотопные источники энергии в космосе' }
       - { n: 30, title: 'Ядерные методы в промышленности: дефектоскопия, досмотр, легирование' }
+  - n: 4
+    title: Контроль 16-й недели и зачёт
+    lessons:
+      - { n: 31, title: 'Промышленная радиография и дефектоскопия', ref: 'Контроль · вопрос 7' }
+      - { n: 32, title: 'Калибровка SAGE источниками ⁵¹Cr и ³⁷Ar', ref: 'Контроль · вопрос 19' }
+      - { n: 33, title: 'Первые реакторы TRIGA и Эдвард Теллер', ref: 'Зачёт · вопрос 16' }
+      - { n: 34, title: 'Атомная теплофикация. АСТ-500 и ПАТЭС «Академик Ломоносов»', ref: 'Зачёт · вопрос 47' }
